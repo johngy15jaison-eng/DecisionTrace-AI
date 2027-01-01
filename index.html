@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DecisionTrace AI</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css?v=7">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-brain"></i>
+            DecisionTrace <span>AI</span>
+        </div>
+
+        <nav>
+
+            <button class="nav-btn active" data-page="dashboard">
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+            </button>
+
+            <button class="nav-btn" data-page="add-meeting">
+                <i class="fa-solid fa-circle-plus"></i>
+                Add Meeting
+            </button>
+
+            <button class="nav-btn" data-page="history">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Meeting History
+            </button>
+
+            <button class="nav-btn" data-page="decisions">
+                <i class="fa-solid fa-list-check"></i>
+                Decision Tracker
+            </button>
+
+            <button class="nav-btn" data-page="contradictions">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Contradictions
+            </button>
+
+            <button class="nav-btn" data-page="tasks">
+                <i class="fa-solid fa-clipboard-check"></i>
+                Task Tracker
+            </button>
+
+            <button class="nav-btn" data-page="graph">
+                <i class="fa-solid fa-diagram-project"></i>
+                Memory Graph
+            </button>
+
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- =========================
+             DASHBOARD
+        ========================= -->
+
+        <section id="dashboard" class="page active-page">
+
+            <header class="page-header">
+
+                <h1>Dashboard</h1>
+
+                <p>
+                    AI-powered meeting intelligence overview.
+                </p>
+
+            </header>
+
+            <!-- Export Report Button -->
+
+            <button type="button"
+                    id="exportReport"
+                    class="export-btn">
+
+                <i class="fa-solid fa-file-arrow-down"></i>
+
+                Export Meeting Report
+
+            </button>
+
+            <!-- Dashboard Statistics -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    <h3>Total Meetings</h3>
+
+                    <h2 id="totalMeetings">0</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                    <h3>Total Decisions</h3>
+
+                    <h2 id="totalDecisions">0</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    <h3>Contradictions</h3>
+
+                    <h2 id="totalContradictions">0</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-hourglass-half"></i>
+
+                    <h3>Pending Tasks</h3>
+
+                    <h2 id="pendingTasks">0</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <h3>Completed Tasks</h3>
+
+                    <h2 id="completedTasks">0</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-circle-question"></i>
+
+                    <h3>Open Questions</h3>
+
+                    <h2 id="openQuestions">0</h2>
+
+                </div>
+
+            </div>
+
+            <!-- Recent Meetings -->
+
+            <div class="content-card">
+
+                <h2>Recent Meetings</h2>
+
+                <div id="recentMeetings">
+                    No meetings added yet.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ADD MEETING
+        ========================= -->
+
+        <section id="add-meeting" class="page">
+
+            <header class="page-header">
+
+                <h1>Add Meeting</h1>
+
+                <p>
+                    Enter meeting details to analyse and extract
+                    decisions, tasks and questions.
+                </p>
+
+            </header>
+
+            <form id="meetingForm">
+
+                <label for="meetingTitle">
+                    Meeting Title
+                </label>
+
+                <input type="text"
+                       id="meetingTitle"
+                       required
+                       placeholder="Enter meeting title">
+
+                <label for="meetingDate">
+                    Meeting Date
+                </label>
+
+                <input type="date"
+                       id="meetingDate"
+                       required>
+
+                <label for="meetingNotes">
+                    Meeting Notes
+                </label>
+
+                <textarea id="meetingNotes"
+                          rows="10"
+                          required
+                          placeholder="Paste your meeting notes here..."></textarea>
+
+                <button type="submit">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    Analyze Meeting
+
+                </button>
+
+            </form>
+
+            <div id="analysisResult"></div>
+
+        </section>
+
+
+        <!-- =========================
+             MEETING HISTORY
+        ========================= -->
+
+        <section id="history" class="page">
+
+            <header class="page-header">
+
+                <h1>Meeting History</h1>
+
+                <p>
+                    View detailed information from previous meetings.
+                </p>
+
+            </header>
+
+            <div id="historyList"></div>
+
+        </section>
+
+
+        <!-- =========================
+             DECISION TRACKER
+        ========================= -->
+
+        <section id="decisions" class="page">
+
+            <header class="page-header">
+
+                <h1>Decision Tracker</h1>
+
+                <p>
+                    Track decisions across all your meetings.
+                </p>
+
+            </header>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                    <h3>Total Decisions</h3>
+
+                    <h2 id="trackerCount">0</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    <h3>Source Meetings</h3>
+
+                    <h2 id="sourceMeetings">0</h2>
+
+                </div>
+
+            </div>
+
+            <div class="content-card">
+
+                <label for="decisionSearch">
+                    Search Decisions
+                </label>
+
+                <input type="text"
+                       id="decisionSearch"
+                       placeholder="Search decisions or meetings..."
+                       style="width:100%; padding:12px; margin-bottom:20px;">
+
+                <div id="decisionList"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CONTRADICTION DETECTION
+        ========================= -->
+
+        <section id="contradictions" class="page">
+
+            <header class="page-header">
+
+                <h1>Contradiction Detection</h1>
+
+                <p>
+                    Identify possible conflicts and changes
+                    between decisions from different meetings.
+                </p>
+
+            </header>
+
+            <div id="contradictionList"></div>
+
+        </section>
+
+
+        <!-- =========================
+             TASK TRACKER
+        ========================= -->
+
+        <section id="tasks" class="page">
+
+            <div id="taskTrackerContent"></div>
+
+        </section>
+
+
+        <!-- =========================
+             MEMORY GRAPH
+        ========================= -->
+
+        <section id="graph" class="page">
+
+            <header class="page-header">
+
+                <h1>Meeting Memory Graph</h1>
+
+                <p>
+                    Explore visual connections between meetings,
+                    decisions, action items and open questions.
+                </p>
+
+            </header>
+
+            <div id="memoryGraph"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         JAVASCRIPT FILES
+    ========================= -->
+
+    <script src="database.js?v=3"></script>
+
+    <script src="ai.js?v=3"></script>
+
+    <script src="script.js?v=4"></script>
+
+    <script src="contradictions.js?v=3"></script>
+
+    <script src="tasktracker.js?v=1"></script>
+
+    <script src="memorygraph.js?v=3"></script>
+
+    <script src="reportexport.js?v=1"></script>
+
+</body>
+</html>
